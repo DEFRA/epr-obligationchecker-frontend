@@ -63,7 +63,7 @@ public class BlobReaderTests
         // Assert
         result.Should().BeOfType<MemoryStream>();
         var actualByteStart = new byte[3];
-        await result.ReadAsync(actualByteStart.AsMemory(0, 3), CancellationToken.None);
+        await result.ReadExactlyAsync(actualByteStart.AsMemory(0, 3), CancellationToken.None);
         actualByteStart[0].Should().Be(0xEF);
         actualByteStart[1].Should().Be(0xBB);
         actualByteStart[2].Should().Be(0xBF);
