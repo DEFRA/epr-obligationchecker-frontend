@@ -52,7 +52,6 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IBlobStorageService, BlobStorageService>();
-        services.AddAutoMapper(typeof(Program).Assembly);
         services.AddHealthChecks();
         return services;
     }

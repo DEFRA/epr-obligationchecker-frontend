@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using FrontendObligationChecker.Extensions;
+﻿using FrontendObligationChecker.Extensions;
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.Models.Session;
 using FrontendObligationChecker.Services.Session.Interfaces;
@@ -8,16 +7,13 @@ namespace FrontendObligationChecker.Services.Session;
 public class JourneySession : IJourneySession
 {
     private readonly IDistributedSession<SessionJourney> _distributedSession;
-    private readonly IMapper _mapper;
     private readonly ILogger<JourneySession> _logger;
 
     public JourneySession(
         IDistributedSession<SessionJourney> distributedSession
-        , IMapper mapper
         , ILogger<JourneySession> logger)
     {
         _distributedSession = distributedSession;
-        _mapper = mapper;
         _logger = logger;
     }
 
@@ -26,7 +22,7 @@ public class JourneySession : IJourneySession
         try
         {
             _logger.LogEnter();
-            var sessionPage = _mapper.Map<SessionPage>(page);
+            var sessionPage = page.ToSessionPage();
 
             var sessionJourney = await GetAsync() ?? new SessionJourney();
             sessionJourney.RemovePage(page.Path);

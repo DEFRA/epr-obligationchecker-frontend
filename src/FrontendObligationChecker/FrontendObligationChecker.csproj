@@ -37,7 +37,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="AutoMapper" Version="14.0.0" />
       <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.4.0" />
       <PackageReference Include="Azure.Storage.Blobs" Version="12.25.1" />
       <PackageReference Include="Azure.Storage.Queues" Version="12.23.0" />
@@ -178,7 +177,7 @@
 
     <ItemGroup>
         <SonarQubeSetting Include="sonar.coverage.exclusions">
-            <Value>**/BlobStorageService.cs,Views/**/*.cshtml,**/gulpfile.js,**/Program.cs,**/assets/**,**/ConfigurationExtensions/**,**/Exceptions/**,**/Mapping/**,Views/Shared/Components/LanguageSwitcher/Default.cshtml</Value>
+            <Value>**/BlobStorageService.cs,Views/**/*.cshtml,**/gulpfile.js,**/Program.cs,**/assets/**,**/ConfigurationExtensions/**,**/Exceptions/**,Views/Shared/Components/LanguageSwitcher/Default.cshtml</Value>
         </SonarQubeSetting>
 
         <SonarQubeSetting Include="sonar.cpd.exclusions">

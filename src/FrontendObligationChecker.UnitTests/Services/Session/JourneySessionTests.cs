@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using FluentAssertions;
+﻿using FluentAssertions;
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.Models.Session;
 using FrontendObligationChecker.Services.Session;
@@ -16,16 +15,47 @@ public class JourneySessionTests
 
     private JourneySession _systemUnderTest;
     private Mock<IDistributedSession<SessionJourney>> _distributedSessionMock;
-    private Mock<IMapper> _mapperMock;
     private Mock<ILogger<JourneySession>> _loggerMock;
 
     [TestInitialize]
     public void TestInitialise()
     {
         _distributedSessionMock = new Mock<IDistributedSession<SessionJourney>>();
-        _mapperMock = new Mock<IMapper>();
         _loggerMock = new Mock<ILogger<JourneySession>>();
-        _systemUnderTest = new JourneySession(_distributedSessionMock.Object, _mapperMock.Object, _loggerMock.Object);
+        _systemUnderTest = new JourneySession(_distributedSessionMock.Object, _loggerMock.Object);
+    }
+
+    [TestMethod]
+    public async Task AddPageAsync_ReplacesSessionPageWithSamePathWithMappedPage()
+    {
+        // Arrange
+        var sessionJourney = SessionHelper.GetSessionJourney();
+        var page = new Page
+        {
+            Path = PagePath.TypeOfOrganisation,
+            Index = 10,
+            Questions = new List<Question>
+            {
+                new() { Key = QuestionKey.TypeOfOrganisation, Answer = "subsidiary" }
+            }
+        };
+        _distributedSessionMock.Setup(x => x.GetAsync(JourneySessionKey)).Returns(Task.FromResult(sessionJourney));
+
+        // Act
+        await _systemUnderTest.AddPageAsync(page);
+
+        // Assert
+        sessionJourney.Pages.Should().ContainSingle(x => x.Path == PagePath.TypeOfOrganisation)
+            .Which.Should().BeEquivalentTo(new SessionPage
+            {
+                Path = PagePath.TypeOfOrganisation,
+                Index = 10,
+                Questions = new List<SessionQuestion>
+                {
+                    new() { Key = QuestionKey.TypeOfOrganisation, Answer = "subsidiary" }
+                }
+            });
+        _distributedSessionMock.Verify(distributedSession => distributedSession.SetAsync(JourneySessionKey, sessionJourney), Times.Once);
     }
 
     [TestMethod]
