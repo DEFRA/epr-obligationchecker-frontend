@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 using FrontendObligationChecker.Models.ObligationChecker;
 
 namespace FrontendObligationChecker.UnitTests.Models.ObligationChecker;

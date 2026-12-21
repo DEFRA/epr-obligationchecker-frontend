@@ -1,5 +1,5 @@
 ﻿using System.Web;
-using FluentAssertions;
+using AwesomeAssertions;
 
 using FrontendObligationChecker.IntegrationTests.Extensions;
 using FrontendObligationChecker.Models.ObligationChecker;

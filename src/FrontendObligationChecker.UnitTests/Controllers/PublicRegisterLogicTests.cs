@@ -2,8 +2,8 @@ namespace FrontendObligationChecker.UnitTests.Controllers;
 
 using System.Diagnostics;
 using System.Globalization;
-using FluentAssertions;
-using FluentAssertions.Execution;
+using AwesomeAssertions;
+using AwesomeAssertions.Execution;
 using FrontendObligationChecker.Controllers;
 using FrontendObligationChecker.Models.BlobReader;
 using FrontendObligationChecker.Services.PublicRegister;

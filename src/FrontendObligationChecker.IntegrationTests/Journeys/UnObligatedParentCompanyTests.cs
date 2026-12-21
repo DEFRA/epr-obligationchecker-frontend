@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 using FrontendObligationChecker.Generators;
 using FrontendObligationChecker.Models.ObligationChecker;
 
@@ -51,7 +51,7 @@ public class UnObligatedParentCompanyTests : TestBase
         _ = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Assert
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
     }
 
     [TestMethod]
@@ -75,7 +75,7 @@ public class UnObligatedParentCompanyTests : TestBase
         _ = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Assert
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
     }
 
     private Page GetPage(string path)

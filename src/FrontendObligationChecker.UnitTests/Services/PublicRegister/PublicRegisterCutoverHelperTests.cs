@@ -1,7 +1,7 @@
 namespace FrontendObligationChecker.UnitTests.Services.PublicRegister;
 
 using System.Globalization;
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Models.Config;
 using FrontendObligationChecker.Services.PublicRegister;
 

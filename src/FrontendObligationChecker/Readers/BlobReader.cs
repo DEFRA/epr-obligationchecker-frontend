@@ -102,7 +102,7 @@ public class BlobReader : IBlobReader
         {
             var list = new List<BlobModel>();
 
-            var resultSegment = _blobContainerClient.GetBlobsAsync(prefix: prefix).AsPages(default);
+            var resultSegment = _blobContainerClient.GetBlobsAsync(BlobTraits.None, BlobStates.None, prefix, default).AsPages(default);
 
             await foreach (Page<BlobItem> blobPage in resultSegment)
             {
@@ -134,7 +134,7 @@ public class BlobReader : IBlobReader
             var containerClient = GetContainerClient(containerName);
             var list = new List<BlobModel>();
 
-            await foreach (BlobItem blobItem in containerClient.GetBlobsAsync(prefix: prefix))
+            await foreach (BlobItem blobItem in containerClient.GetBlobsAsync(BlobTraits.None, BlobStates.None, prefix, default))
             {
                 list.Add(new BlobModel
                 {
@@ -160,7 +160,7 @@ public class BlobReader : IBlobReader
         {
             var directories = new List<string>();
 
-            var resultSegment = _blobContainerClient.GetBlobsByHierarchyAsync(delimiter: "/").AsPages(default);
+            var resultSegment = _blobContainerClient.GetBlobsByHierarchyAsync(BlobTraits.None, BlobStates.None, "/", null, default).AsPages(default);
 
             await foreach (Page<BlobHierarchyItem> blobHierarchyItemPage in resultSegment)
             {
@@ -189,7 +189,7 @@ public class BlobReader : IBlobReader
             var containerClient = GetContainerClient(containerName);
             var directories = new List<string>();
 
-            await foreach (BlobHierarchyItem item in containerClient.GetBlobsByHierarchyAsync(delimiter: "/"))
+            await foreach (BlobHierarchyItem item in containerClient.GetBlobsByHierarchyAsync(BlobTraits.None, BlobStates.None, "/", null, default))
             {
                 if (item.IsPrefix)
                 {

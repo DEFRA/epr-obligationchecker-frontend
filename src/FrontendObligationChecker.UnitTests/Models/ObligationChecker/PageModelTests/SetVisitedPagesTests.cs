@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.Services.NextFinder;
@@ -37,7 +37,7 @@ public class SetVisitedPagesTests
 
         Page page = await _pageService.GetPageAsync(PagePath.TypeOfOrganisation);
 
-        Assert.AreEqual(1, page.Questions.First().Options.Count(o => o.IsSelected == true));
+        Assert.ContainsSingle(o => o.IsSelected == true, page.Questions.First().Options);
 
         Assert.AreEqual("parent", page.Questions.First().Options.First(o => o.IsSelected == true).Value);
     }
@@ -49,7 +49,7 @@ public class SetVisitedPagesTests
 
         Page page = await _pageService.GetPageAsync(PagePath.TypeOfOrganisation);
 
-        Assert.AreEqual(1, page.Questions.First().Options.Count(o => o.IsSelected == true));
+        Assert.ContainsSingle(o => o.IsSelected == true, page.Questions.First().Options);
 
         Assert.AreEqual("subsidiary", page.Questions.First().Options.First(o => o.IsSelected == true).Value);
     }
@@ -61,7 +61,7 @@ public class SetVisitedPagesTests
 
         Page page = await _pageService.GetPageAsync(PagePath.TypeOfOrganisation);
 
-        Assert.AreEqual(1, page.Questions.First().Options.Count(o => o.IsSelected == true));
+        Assert.ContainsSingle(o => o.IsSelected == true, page.Questions.First().Options);
 
         Assert.AreEqual("individual", page.Questions.First().Options.First(o => o.IsSelected == true).Value);
     }

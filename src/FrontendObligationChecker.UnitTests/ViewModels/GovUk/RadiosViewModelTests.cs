@@ -2,7 +2,7 @@
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.ViewModels.GovUk;
 using Microsoft.AspNetCore.Mvc.Localization;

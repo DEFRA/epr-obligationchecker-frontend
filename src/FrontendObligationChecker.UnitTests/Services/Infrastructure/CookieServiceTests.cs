@@ -1,6 +1,6 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Services.Infrastructure;
 
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Models.Config;
 using FrontendObligationChecker.Services.Infrastructure;
 using FrontendObligationChecker.Services.Wrappers.Interfaces;

@@ -3,7 +3,7 @@ namespace FrontendObligationChecker.UnitTests.Services.PublicRegister
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
-    using FluentAssertions;
+    using AwesomeAssertions;
     using FrontendObligationChecker.Exceptions;
     using FrontendObligationChecker.Models.BlobReader;
     using FrontendObligationChecker.Models.Config;

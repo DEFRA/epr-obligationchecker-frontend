@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace FrontendObligationChecker.IntegrationTests;
@@ -16,7 +16,7 @@ public class HealthCheckTests : TestBase
         var content = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Assert
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
         content.Should().Be(HealthStatus.Healthy.ToString());
     }
 }

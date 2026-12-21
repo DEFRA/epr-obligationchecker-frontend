@@ -1,9 +1,9 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Extensions;
 
 using System.Runtime.InteropServices;
+using AwesomeAssertions;
 using Constants;
 using Exceptions;
-using FluentAssertions;
 using FrontendObligationChecker.Extensions;
 using FrontendObligationChecker.Models.Config;
 

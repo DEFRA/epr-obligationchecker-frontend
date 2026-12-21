@@ -1,6 +1,6 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Controllers;
 
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Controllers;
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.Services.NextFinder.Interfaces;

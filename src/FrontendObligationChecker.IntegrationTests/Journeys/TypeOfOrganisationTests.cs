@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 using FrontendObligationChecker.IntegrationTests.Extensions;
 using FrontendObligationChecker.Models.ObligationChecker;
 
@@ -13,7 +13,7 @@ public class TypeOfOrganisationTests : TestBase
         var response = await _httpClient.GetAsync($"/ObligationChecker/{PagePath.TypeOfOrganisation}", CancellationToken.None);
         var content = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
         content.Should().Contain("<title>What type of organisation are you? - GOV.UK</title>");
         content.Should().NotContain("There is a problem");
     }
@@ -31,7 +31,7 @@ public class TypeOfOrganisationTests : TestBase
         }), CancellationToken.None);
 
         var content = await response.Content.ReadAsStringAsync(CancellationToken.None);
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
         content.Should().Contain("There is a problem");
     }
 
@@ -50,7 +50,7 @@ public class TypeOfOrganisationTests : TestBase
 
         var content = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
-        response.Should().BeSuccessful();
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
         content.Should().Contain("<title>What was your group’s last annual turnover? - GOV.UK</title>".CurvedApostropheToHex());
     }
 }

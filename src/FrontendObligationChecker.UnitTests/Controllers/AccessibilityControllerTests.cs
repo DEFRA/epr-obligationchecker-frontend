@@ -1,7 +1,7 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Controllers;
 
 using System;
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Controllers;
 using FrontendObligationChecker.Extensions;
 using FrontendObligationChecker.Models.Config;

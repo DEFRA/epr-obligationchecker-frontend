@@ -1,8 +1,8 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Services.LargeProducerRegister;
 
+using AwesomeAssertions;
 using Constants;
 using Exceptions;
-using FluentAssertions;
 using FrontendObligationChecker.Models.BlobReader;
 using FrontendObligationChecker.Models.Config;
 using FrontendObligationChecker.Readers;

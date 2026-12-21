@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 using FrontendObligationChecker.Models.Config;
 using FrontendObligationChecker.Models.Cookies;
 using FrontendObligationChecker.Services.Infrastructure.Interfaces;
