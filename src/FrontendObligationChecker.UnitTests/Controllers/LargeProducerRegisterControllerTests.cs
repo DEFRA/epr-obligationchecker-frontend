@@ -1,7 +1,7 @@
 namespace FrontendObligationChecker.UnitTests.Controllers;
 
+using AwesomeAssertions;
 using Exceptions;
-using FluentAssertions;
 using FrontendObligationChecker.Constants;
 using FrontendObligationChecker.Controllers;
 using FrontendObligationChecker.Models.BlobReader;

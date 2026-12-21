@@ -1,10 +1,10 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Readers;
 
+using AwesomeAssertions;
 using Azure;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Exceptions;
-using FluentAssertions;
 using FrontendObligationChecker.Models.BlobReader;
 using FrontendObligationChecker.Readers;
 using Microsoft.Extensions.Logging;

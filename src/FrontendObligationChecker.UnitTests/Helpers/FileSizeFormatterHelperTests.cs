@@ -1,7 +1,7 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Helpers;
 
+using AwesomeAssertions;
 using ByteSizeLib;
-using FluentAssertions;
 using FrontendObligationChecker.Helpers;
 
 [TestClass]

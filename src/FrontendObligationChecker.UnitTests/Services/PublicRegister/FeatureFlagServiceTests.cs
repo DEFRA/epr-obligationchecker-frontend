@@ -1,6 +1,6 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Services.PublicRegister
 {
-    using FluentAssertions;
+    using AwesomeAssertions;
     using FrontendObligationChecker.Constants;
     using FrontendObligationChecker.Services.PublicRegister;
     using Microsoft.FeatureManagement;

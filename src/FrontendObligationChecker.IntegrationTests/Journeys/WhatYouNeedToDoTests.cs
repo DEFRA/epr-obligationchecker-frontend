@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+﻿using AwesomeAssertions;
 
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.UnitTests.Helpers;
@@ -40,7 +40,7 @@ public class WhatYouNeedToDoTests : TestBase
 
         var content = await redirectToWhatYouNeedToDo.Content.ReadAsStringAsync(CancellationToken.None);
 
-        redirectToWhatYouNeedToDo.Should().BeSuccessful();
+        redirectToWhatYouNeedToDo.StatusCode.Should().Be(System.Net.HttpStatusCode.OK);
         content.Should().Contain("<title>You will need to take action under the EPR - GOV.UK</title>");
     }
 }

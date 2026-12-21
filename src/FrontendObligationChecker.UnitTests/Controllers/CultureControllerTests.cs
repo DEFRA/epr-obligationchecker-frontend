@@ -1,8 +1,8 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Controllers;
 
 using System.Text;
+using AwesomeAssertions;
 using Constants;
-using FluentAssertions;
 using FrontendObligationChecker.Controllers;
 using Microsoft.AspNetCore.Http;
 using Moq;

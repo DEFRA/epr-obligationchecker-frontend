@@ -3,8 +3,8 @@
     using System.Globalization;
     using System.Reflection;
     using System.Threading.Tasks;
+    using AwesomeAssertions;
     using Exceptions;
-    using FluentAssertions;
     using FrontendObligationChecker.Controllers;
     using FrontendObligationChecker.Models.BlobReader;
     using FrontendObligationChecker.Models.Config;

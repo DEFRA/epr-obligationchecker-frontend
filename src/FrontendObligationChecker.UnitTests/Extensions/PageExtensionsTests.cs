@@ -1,6 +1,6 @@
 namespace FrontendObligationChecker.UnitTests.Extensions;
 
-using FluentAssertions;
+using AwesomeAssertions;
 using FrontendObligationChecker.Extensions;
 using FrontendObligationChecker.Models.ObligationChecker;
 using FrontendObligationChecker.Models.Session;

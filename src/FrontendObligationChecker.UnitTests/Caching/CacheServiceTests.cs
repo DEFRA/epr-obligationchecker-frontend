@@ -1,7 +1,7 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Caching;
 
+using AwesomeAssertions;
 using Constants;
-using FluentAssertions;
 using FrontendObligationChecker.Models.BlobReader;
 using FrontendObligationChecker.Models.Config;
 using FrontendObligationChecker.Services.Caching;

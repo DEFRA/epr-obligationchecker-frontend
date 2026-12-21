@@ -1,6 +1,6 @@
 ﻿namespace FrontendObligationChecker.UnitTests.Helpers
 {
-    using FluentAssertions;
+    using AwesomeAssertions;
     using FrontendObligationChecker.Helpers;
 
     [TestClass]
